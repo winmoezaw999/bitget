@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bitget Clone</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+  }
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background: #00d1ff;
+    color: #000;
+    font-weight: bold;
+  }
+  header img {
+    height: 30px;
+    margin-right: 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+  /* Form Container */
+  .form-container {
+    max-width: 400px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  label {
+    font-weight: 600;
+    display: block;
+    margin: 10px 0 5px;
+  }
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+  }
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="text"]:focus {
+    border-color: #00d1ff;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    background: #00d1ff;
+    color: black;
+    font-weight: 700;
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .btn:hover {
+    background: #009fcc;
+  }
+  .link {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .link a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  /* Verification row */
+  .verification-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+  }
+  .verification-row input {
+    flex-grow: 1;
+  }
+  .verification-row button {
+    background: #00d1ff;
+    border: none;
+    padding: 0 15px;
+    border-radius: 25px;
+    color: black;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .verification-row button:hover {
+    background: #009fcc;
+  }
+  /* Navigation Tabs */
+  .tabs {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .tabs nav {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #ddd;
+  }
+  .tabs nav button {
+    flex-grow: 1;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    color: #007bff;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .tabs nav button.active {
+    border-color: #00d1ff;
+    font-weight: 700;
+    color: #000;
+  }
+  /* Content area */
+  .tab-content {
+    padding: 20px;
+  }
+  .coin-list {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .coin-list th, .coin-list td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+  .coin-list th {
+    background: #f4f4f4;
+    font-weight: 700;
+  }
+  .price {
+    font-weight: 600;
+  }
+  .change {
+    padding: 5px 10px;
+    border-radius: 15px;
+    color: white;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .change.negative {
+    background: #ff4d4d;
+  }
+  .change.positive {
+    background: #4caf50;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Bitget_logo.svg/1200px-Bitget_logo.svg.png" alt="Bitget Logo" />
+  <h1>Bitget</h1>
+</header>
+
+<!-- Login Form -->
+<div class="form-container" id="login-form">
+  <h2>Login</h2>
+  <label for="email-login">Enter Email</label>
+  <input id="email-login" type="email" placeholder="Please Enter Email" />
+  <label for="password-login">Password</label>
+  <input id="password-login" type="password" placeholder="Please Enter Your Password" />
+  <div class="link">
+    New User? <a href="#" id="show-register">Register Now</a> | <a href="#">Forgot Password</a>
+  </div>
+  <button class="btn" id="login-btn">Login</button>
+</div>
+
+<!-- Register Form -->
+<div class="form-container" id="register-form" style="display:none;">
+  <h2>Register</h2>
+  <label for="email-register">Enter Email</label>
+  <input id="email-register" type="email" placeholder="Please Enter Email" />
+  <label for="password-register">Password</label>
+  <input id="password-register" type="password" placeholder="Please Enter Your Password" />
+  <label for="invitation-code">Invitation Code</label>
+  <input id="invitation-code" type="text" placeholder="Enter Invitation Code" />
+  <label for="verification-code">Verification Code</label>
+  <div class="verification-row">
+    <input id="verification-code" type="text" placeholder="Enter Verification Code" />
+    <button id="send-code-btn">Send</button>
+  </div>
+  <button class="btn" id="register-btn">Register</button>
+</div>
+
+<!-- Tabs for Market -->
+<div class="tabs" id="market-section" style="display:none;">
+  <nav>
+    <button class="active" data-tab="mainstream">Mainstream Coins</button>
+    <button data-tab="watchlist">Watchlist</button>
+    <button data-tab="trending">Trending Coins</button>
+  </nav>
+  <div class="tab-content" id="tab-content">
+    <!-- Coin list will appear here -->
+  </div>
+</div>
+
+<script>
+  // Dummy coin data
+  const coinsData = {
+    mainstream: [
+      { name: "BCH/USDT", price: 554.3, change: -1.18 },
+      { name: "ETH/USDT", price: 4245.7, change: -2.09 },
+      { name: "BTC/USDT", price: 112535.41, change: -1.52 },
+      { name: "SOL/USDT", price: 181.35, change: -3.51 },
+      { name: "TON/USDT", price: 3.318, change: 1.16 },
+    ],
+    watchlist: [
+      { name: "BTC/USDT", price: 112535.41, change: -1.52 },
+      { name: "ETH/USDT", price: 4245.7, change: -2.09 },
+    ],
+    trending: [
+      { name: "SOL/USDT", price: 181.35, change: -3.51 },
+      { name: "TON/USDT", price: 3.318, change: 1.16 },
+    ],
+  };
+
+  // Show tab content based on selected tab
+  function showTab(tab) {
+    const tabContent = document.getElementById("tab-content");
+    const tabsButtons = document.querySelectorAll(".tabs nav button");
+
+    tabsButtons.forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+
+    let html = `<table class="coin-list">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Latest Price</th>
+          <th>Today's Change</th>
+        </tr>
+      </thead><tbody>`;
+
+    coinsData[tab].forEach(coin => {
+      const changeClass = coin.change < 0 ? "negative" : "positive";
+      const changeSign = coin.change < 0 ? "" : "+";
+      html += `<tr>
+        <td>${coin.name}</td>
+        <td class="price">${coin.price}</td>
+        <td><span class="change ${changeClass}">${changeSign}${coin.change.toFixed(2)}%</span></td>
+      </tr>`;
+    });
+
+    html += "</tbody></table>";
+    tabContent.innerHTML = html;
+  }
+
+  // Form toggles
+  document.getElementById("show-register").addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("login-form").style.display = "none";
+    document.getElementById("register-form").style.display = "block";
+    document.getElementById("market-section").style.display = "none";
+  });
+
+  // Simulate login success
+  document.getElementById("login-btn").addEventListener("click", () => {
+    // For demo: skip validation
+    document.getElementById("login-form").style.display = "none";
+    document.getElementById("register-form").style.display = "none";
+    document.getElementById("market-section").style.display = "block";
+    showTab("mainstream");
+  });
+
+  // Tab button click event
+  document.querySelectorAll(".tabs nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showTab(btn.dataset.tab);
+    });
+  });
+
+  // Simulate send code button
+  document.getElementById("send-code-btn").addEventListener("click", () => {
+    alert("Verification code sent to your email!");
+  });
+
+  // Simulate register button
+  document.getElementById("register-btn").addEventListener("click", () => {
+    alert("Registration successful! Please login.");
+    document.getElementById("register-form").style.display = "none";
+    document.getElementById("login-form").style.display = "block";
+  });
+</script>
+
+</body>
+</html>
